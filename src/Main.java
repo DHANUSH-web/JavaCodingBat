@@ -41,6 +41,26 @@ public class Main {
         System.out.println("Run `mac test` to run unittest");
     }
 
+    public static int[] post4(int[] nums) {
+        int index = -1;
+
+        for (int i = nums.length - 1; i >= 0; i--) {
+            if (nums[i] == 4) {
+                index = i;
+                break;
+            }
+        }
+
+        if (index == -1) return nums;
+
+        int[] arr = new int[nums.length - index - 1];
+
+        for (int i = index + 1; i < nums.length; i++)
+            arr[i - index - 1] = nums[i];
+
+        return arr;
+    }
+
     public static int[] pre4(int[] nums) {
         int index = -1;
 

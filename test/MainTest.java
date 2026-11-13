@@ -366,4 +366,11 @@ public class MainTest {
         assertArrayEquals(Main.pre4(new int[]{3, 1, 4}), new int[]{3, 1});
         assertArrayEquals(Main.pre4(new int[]{1, 4, 4}), new int[]{1});
     }
+
+    @Test
+    void testPost4() {
+        assertArrayEquals(Main.post4(new int[]{2, 4, 1, 2}), new int[]{1, 2});
+        assertArrayEquals(Main.post4(new int[]{4, 1, 4, 2}), new int[]{2});
+        assertArrayEquals(Main.post4(new int[]{4, 4, 1, 2, 3}), new int[]{1, 2, 3});
+    }
 }

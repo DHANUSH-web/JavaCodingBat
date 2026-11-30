@@ -6,6 +6,20 @@ import java.lang.management.OperatingSystemMXBean;
 import java.lang.management.ManagementFactory;
 
 public class Core {
+    public static int[] zeroFront(int[] nums) {
+        int idx = 0;
+
+        for (int i = 0; i < nums.length; i++) {
+            if (nums[i] == 0) {
+                nums[i] = nums[idx];
+                nums[idx] = 0;
+                idx++;
+            }
+        }
+
+        return nums;
+    }
+
     public static int[] notAlone(int[] nums, int val) {
         if (nums.length <= 2) return nums;
 

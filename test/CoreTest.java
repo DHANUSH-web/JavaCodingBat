@@ -387,4 +387,11 @@ public class CoreTest {
         assertArrayEquals(Core.zeroFront(new int[]{0, 1, 1, 0, 1}), new int[]{0, 0, 1, 1, 1});
         assertArrayEquals(Core.zeroFront(new int[]{1, 0}), new int[]{0, 1});
     }
+
+    @Test
+    void testWithoutTen() {
+        assertArrayEquals(Core.withoutTen(new int[]{1, 10, 10, 2}), new int[]{1, 2, 0, 0});
+        assertArrayEquals(Core.withoutTen(new int[]{10, 2, 10}), new int[]{2, 0, 0});
+        assertArrayEquals(Core.withoutTen(new int[]{1, 99, 10}), new int[]{1, 99, 0});
+    }
 }

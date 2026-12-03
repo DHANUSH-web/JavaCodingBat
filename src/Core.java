@@ -3,16 +3,19 @@ import java.lang.management.ManagementFactory;
 
 public class Core {
     public static int[] withoutTen(int[] nums) {
-        int[] arr = new int[nums.length];
         int n = 0;
 
         for (int i = 0; i < nums.length; i++) {
             if (nums[i] != 10) {
-                arr[n++] = nums[i];
+                nums[n++] = nums[i];
+            }
+
+            if (i >= n) {
+                nums[i] = 0;
             }
         }
 
-        return arr;
+        return nums;
     }
 
     public static int[] zeroFront(int[] nums) {
